@@ -19,4 +19,13 @@ app.add_middleware(
 @app.post("/scan")
 def scan(data: ScanRequest):
     features = scan_website(data.url)
+    
+    # Check for validation error from scanner
+    if features and "error" in features:
+        return {
+            "risk": "INVALID",
+            "score": 0,
+            "reasons": [f"❌ {features['error']}"]
+        }
+        
     return predict_with_explanation(features)

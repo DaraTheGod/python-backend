@@ -1,18 +1,7 @@
-ML_FEATURES = [
+FASTAPI_FEATURES = [
+    # This file is deprecated by the new Heuristic Engine
+    # keeping it to prevent import errors if legacy code references it
     "having_ip",
-    "url_length",
-    "has_at",
-    "double_slash",
-    "prefix_suffix",
-    "subdomain_count",
-    "https",
-    "iframe"
+    "url_length"
 ]
-
-EXTRA_FEATURES = [
-    "has_form",
-    "suspicious_js",
-    "shortened_url",
-    "external_links_percent",
-    "has_login_form"
-]
+ML_FEATURES = FASTAPI_FEATURES 
